@@ -47,7 +47,3 @@ class cursor
   : public BidirectionalIterator
 {};
 ```
-
-# Operation Implementation Draft
-
-## 
