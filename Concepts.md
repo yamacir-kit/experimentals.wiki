@@ -5,9 +5,10 @@
 # Parse
 
 コードはスペース区切りの文字列で、ワード単位で解析される。
-略記のため各ワードについて、`std::string word {@1, @2, ...};` とする。
+略記のため各ワードについて `std::string word {@1, @2, ...};` とする。
 
 1. ワードの最初の文字を `semiosis<@1, lexical_category::operation>` とする。
+2. ワードから最初の文字を除いた残りの文字数が `semiosis<@1, lexical_category::operation>::argc` より少なかった場合、エラーとする。エラーの返し方は多分例外処理で。
 
 # Semiosis
 
