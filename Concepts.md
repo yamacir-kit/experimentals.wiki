@@ -1,14 +1,24 @@
 # Design
 
 その場で意味に沿うようにコードを組み上げる。
+メタ・テンプレートメタプログラミングのための道具。
 
 # Parse
 
 コードはスペース区切りの文字列で、ワード単位で解析される。
 略記のため各ワードについて `std::string word {@1, @2, ...};` とする。
 
-1. ワードの最初の文字を `semiosis<@1, lexical_category::operation>` とする。
-2. ワードから最初の文字を除いた残りの文字数が `semiosis<@1, lexical_category::operation>::argc` より少なかった場合、エラーとする。エラーの返し方は多分例外処理で。
+``` C++
+template <typename InputIterator>
+auto parse(InputIterator first, InputIterator last)
+```
+
+1. ワードの最初の文字から `semiosis<@1, lexical_category::operation>` を生成（コンパイルして動的リンク）。
+2. ワードから最初の文字を除いた残りの文字数が `semiosis<@1, lexical_category::operation>::argc`
+   より少なかった場合、例外送出。
+3. `std::extent<semiosis<@1, lexical_category::operation>>`
+
+ラムダを返す。
 
 # Semiosis
 
@@ -27,6 +37,7 @@ decltype(auto) r(const std::string& s)
 ```
 
 引数が文字列である場合のうち、スラッシュ、ドットスラッシュ、チルダスラッシュから始まるものはファイルパスと見做し、ファイルを読み取る。
+C++17 からの `std::filesystem` も検討すること。
 ``` C++
 auto r(const std::string& path)
 {
