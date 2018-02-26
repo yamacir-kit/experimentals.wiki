@@ -11,14 +11,24 @@
 ``` C++
 template <typename InputIterator>
 auto parse(InputIterator first, InputIterator last)
+{
 ```
 
 1. ワードの最初の文字から `semiosis<@1, lexical_category::operation>` を生成（コンパイルして動的リンク）。
 2. ワードから最初の文字を除いた残りの文字数が `semiosis<@1, lexical_category::operation>::argc`
    より少なかった場合、例外送出。
-3. `std::extent<semiosis<@1, lexical_category::operation>>`
+3. `std::extent<semiosis<@1, lexical_category::operation>::argv, 0>::value`
 
-ラムダを返す。
+``` C++
+  return []()
+  {
+    return parse(
+      first + 1, last,
+      std::extent<semiosis<@1, lexical_category::operation>::argv, 0>::value
+    )();
+  }
+}
+```
 
 # Semiosis
 
