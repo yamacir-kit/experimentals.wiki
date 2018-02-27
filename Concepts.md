@@ -10,7 +10,7 @@
 
 ``` C++
 template <typename InputIterator>
-auto parse(InputIterator first, InputIterator last)
+auto parse(InputIterator first, InputIterator last, lexical_category category = lexical_category::operation)
 {
 ```
 
